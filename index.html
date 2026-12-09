@@ -408,8 +408,8 @@ function seed() {
   var R = rng(20261125);
   var d = { seqOp: 600, seqDep: 0, comercios: [], sucursales: [], usuariosBO: [], dependientes: [], logins: [], compras: [],
     asociaciones: [{ codigoCliente: '029000', siglas: 'ASOEJEMPLO' }, { codigoCliente: '031000', siglas: 'ASOMUESTRA' }, { codigoCliente: '045000', siglas: 'ASOPRUEBA' }] };
-  d.comercios.push({ id: 'c1', nombre: 'UNO Sports', razon: 'Implementos de Acción Total S.A.', cedula: '3-101-120514', actividad: 'Venta al por menor de artículos deportivos', correo: 'servicioalcliente@unosportscr.com', tel: '2290-2090', provincia: 'San José', canton: 'Escazú', distrito: 'San Rafael', senas: 'Contiguo a Veinsa, Escazú Village', repNombre: '', repCedula: '', repCorreo: '', docs: { personeria: 'personeria-juridica.pdf', cedulaRep: '' }, iban: 'CR21015201001234567890', titular: 'Implementos de Acción Total S.A.', monedas: { CRC: true, USD: true }, estado: 'Activo', logo: 'UNO', creado: daysAgo(40).toISOString() });
-  d.comercios.push({ id: 'c2', nombre: 'Tienda Demo', razon: 'Comercio de Prueba S.A.', cedula: '3-101-000001', actividad: 'Comercio al por menor', correo: 'contacto@tiendademo.cr', tel: '2222-0000', provincia: 'Heredia', canton: 'Heredia', distrito: 'Mercedes', senas: 'Frente al parque central', repNombre: 'Ana Pérez', repCedula: '1-0000-0000', repCorreo: 'ana@tiendademo.cr', docs: { personeria: '', cedulaRep: '' }, iban: 'CR00000000000000000000', titular: 'Comercio de Prueba S.A.', monedas: { CRC: true, USD: false }, estado: 'Inactivo', logo: '', creado: daysAgo(3).toISOString() });
+  d.comercios.push({ id: 'c1', nombre: 'UNO Sports', razon: 'Implementos de Acción Total S.A.', cedula: '3-101-120514', correo: 'servicioalcliente@unosportscr.com', tel: '2290-2090', provincia: 'San José', canton: 'Escazú', distrito: 'San Rafael', senas: 'Contiguo a Veinsa, Escazú Village', repNombre: '', repCedula: '', repCorreo: '', docs: { personeria: 'personeria-juridica.pdf', cedulaRep: '' }, iban: 'CR21015201001234567890', titular: 'Implementos de Acción Total S.A.', monedas: { CRC: true, USD: true }, estado: 'Activo', logo: 'UNO', creado: daysAgo(40).toISOString() });
+  d.comercios.push({ id: 'c2', nombre: 'Tienda Demo', razon: 'Comercio de Prueba S.A.', cedula: '3-101-000001', correo: 'contacto@tiendademo.cr', tel: '2222-0000', provincia: 'Heredia', canton: 'Heredia', distrito: 'Mercedes', senas: 'Frente al parque central', repNombre: 'Ana Pérez', repCedula: '1-0000-0000', repCorreo: 'ana@tiendademo.cr', docs: { personeria: '', cedulaRep: '' }, iban: 'CR00000000000000000000', titular: 'Comercio de Prueba S.A.', monedas: { CRC: true, USD: false }, estado: 'Inactivo', logo: '', creado: daysAgo(3).toISOString() });
   [['s1', 'c1', 'Multiplaza Escazú', 'Multiplaza Escazú, primer piso, entrada principal', 'San Rafael, Escazú, San José', 'multiescazu@unosportscr.com', '2290-2090 ext. 8009'],
    ['s2', 'c1', 'Escazú Village', 'Contiguo a Veinsa, Escazú Village', 'Escazú, San José', 'unovillage@unosportscr.com', '2290-2090 ext. 8003'],
    ['s3', 'c1', 'O2 Escazú', 'De la Paco 200 m oeste', 'San Rafael, Escazú, San José', 'o2escazu@unosportscr.com', '2290-2090 ext. 8002'],
@@ -717,7 +717,7 @@ function vComercioDatos(u, c) {
     (u.rol === 'super' ? '<button class="btn" data-act="openModal" data-m="comercio" data-id="' + c.id + '">Editar datos</button>' : '') + '</header>' +
     '<nav class="tabs" aria-label="Secciones del comercio"><a href="#/bo/comercio/' + c.id + '">Sucursales</a><a class="on" href="#/bo/comercio/' + c.id + '/datos">Datos y KYC</a><a href="#/bo/reportes" data-act="repFor" data-id="' + c.id + '">Movimientos y reportes</a></nav>' +
     '<div class="grid g2" style="align-items:start">' +
-      sec('Comercio', [['Nombre comercial', c.nombre], ['Actividad económica', c.actividad], ['Correo', c.correo], ['Teléfono', c.tel]], '<div class="row">' + logoHtml(c, 'sm') + '<span class="small muted">Logo del comercio</span></div>') +
+      sec('Comercio', [['Nombre comercial', c.nombre], ['Correo', c.correo], ['Teléfono', c.tel]], '<div class="row">' + logoHtml(c, 'sm') + '<span class="small muted">Logo del comercio</span></div>') +
       sec('Dirección', [['Provincia', c.provincia], ['Cantón', c.canton], ['Distrito', c.distrito], ['Otras señas', c.senas]]) +
       '<section class="card pad"><div class="row" style="justify-content:space-between"><h2>Estado y KYC</h2>' + estBadge(c) + '</div><div>' + kv('Cédula jurídica', c.cedula) + kv('Razón social', c.razon) + kv('KYC', 'Validado activo en SOLFIN al crear el comercio') + '</div>' +
         '<p class="small muted" style="margin:0">' + (c.estado === 'Inactivo' ? 'El comercio está inactivo: sus cajeros no pueden cobrar.' : 'El comercio está activo y sus cajeros pueden cobrar.') + ' El KYC se administra en SOLFIN.</p>' +
@@ -729,7 +729,7 @@ function vComercioDatos(u, c) {
 var COM_STEPS = ['Identificación', 'Comercio', 'Liquidación', 'Administrador'];
 function comercioModal(u, m) {
   var c = m.id ? com(m.id) : null, isNew = !c, steps = isNew ? COM_STEPS : COM_STEPS.slice(0, 3), st = m.step || 1;
-  c = c || { nombre: '', razon: '', cedula: '', actividad: '', correo: '', tel: '', provincia: 'San José', canton: '', distrito: '', senas: '', iban: '', titular: '', monedas: { CRC: true, USD: true }, estado: 'Activo', logo: '' };
+  c = c || { nombre: '', razon: '', cedula: '', correo: '', tel: '', provincia: 'San José', canton: '', distrito: '', senas: '', iban: '', titular: '', monedas: { CRC: true, USD: true }, estado: 'Activo', logo: '' };
   if (m.kyc === undefined) m.kyc = isNew ? null : { ok: true, code: c.cedula, cedula: c.cedula, razon: c.razon, estado: 'Activo', edit: true };
   var k = m.kyc, kOk = k && k.ok;
   var logoPrev = ui.pendingImg.logo || (c.logo === 'UNO' ? LOGO : c.logo);
@@ -744,8 +744,8 @@ function comercioModal(u, m) {
       '<div class="row" style="align-items:flex-end;flex-wrap:nowrap"><label class="f" style="flex:1">Cédula jurídica *<input class="in" name="kycId" value="' + esc(k ? k.code : c.cedula) + '" placeholder="3-101-000000" inputmode="numeric" autocomplete="off"' + (k && k.edit ? ' readonly' : '') + '></label>' + (k && k.edit ? '' : '<button type="button" class="btn" data-act="kycCheck"' + (m.kycBusy ? ' disabled' : '') + '>Validar en SOLFIN</button>') + '</div>' +
       '<div id="kycRes">' + kycRes + '</div>',
     '<div class="row" style="align-items:flex-start;gap:18px"><label class="drop' + (logoPrev ? ' has' : '') + '" style="width:140px;min-height:120px;flex:0 0 auto;' + (logoPrev ? 'background-image:url(' + logoPrev + ');background-color:' + (c.logo === 'UNO' && !ui.pendingImg.logo ? '#111' : '#fff') + ';background-size:78% auto' : '') + '">' + I.upload + 'Subir logo<input type="file" accept="image/*" data-img="logo" aria-label="Subir logo"></label>' +
-      '<div class="grid g2" style="flex:1 1 300px">' + fld('Nombre comercial *', 'nombre', c.nombre, ' required') + fld('Actividad económica', 'actividad', c.actividad) +
-      '<label class="f">Razón social (SOLFIN)<input class="in" value="' + esc(kOk ? k.razon : c.razon) + '" readonly></label><label class="f">Cédula jurídica<input class="in" value="' + esc(kOk ? k.cedula : c.cedula) + '" readonly></label></div></div>' +
+      '<div class="grid" style="flex:1 1 300px">' + fld('Nombre comercial *', 'nombre', c.nombre, ' required') + '<div class="grid g2">' +
+      '<label class="f">Razón social (SOLFIN)<input class="in" value="' + esc(kOk ? k.razon : c.razon) + '" readonly></label><label class="f">Cédula jurídica<input class="in" value="' + esc(kOk ? k.cedula : c.cedula) + '" readonly></label></div></div></div>' +
       '<div class="grid g2">' + fld('Correo de contacto *', 'correo', c.correo, ' type="email" required') + fld('Teléfono', 'tel', c.tel) + '</div>' +
       '<div class="grid g3"><label class="f">Provincia<select class="in" name="provincia">' + PROVINCIAS.map(function (p) { return '<option' + (p === c.provincia ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></label>' + fld('Cantón', 'canton', c.canton) + fld('Distrito', 'distrito', c.distrito) + '</div>' + fld('Otras señas', 'senas', c.senas),
     '<div class="grid g2"><label class="f">Entidad<input class="in" value="SOLFIN" readonly></label>' + fld('Cuenta IBAN SOLFIN *', 'iban', c.iban, ' required pattern="\\s*[Cc][Rr](\\s*\\d){20}\\s*" title="CR seguido de 20 dígitos" placeholder="CR00 0000 0000 0000 0000 00"') + '</div>' + fld('Titular de la cuenta', 'titular', c.titular) +
@@ -1244,7 +1244,7 @@ var forms = {
     if (err.length) { if (err[0].indexOf('IBAN') >= 0 || err[0].indexOf('moneda') >= 0) setStep(3); else if (err[0].indexOf('KYC') >= 0 || err[0].indexOf('cédula') >= 0) setStep(1); else setStep(total); return toast(err.join(' '), 'err', 9000); }
     ui.modal = null;
     var c = isNew ? { id: uid('c'), logo: '', creado: new Date().toISOString() } : com(id);
-    ['nombre', 'actividad', 'correo', 'tel', 'provincia', 'canton', 'distrito', 'senas', 'titular'].forEach(function (k) { c[k] = v[k] || ''; });
+    ['nombre', 'correo', 'tel', 'provincia', 'canton', 'distrito', 'senas', 'titular'].forEach(function (k) { c[k] = v[k] || ''; });
     c.razon = kq.razon; c.cedula = kq.cedula; if (isNew) c.estado = 'Activo';
     c.iban = iban; c.monedas = { CRC: !!v.monCRC, USD: !!v.monUSD };
     if (ui.pendingImg.logo) c.logo = ui.pendingImg.logo;
